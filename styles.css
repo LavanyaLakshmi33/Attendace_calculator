@@ -1,0 +1,58 @@
+:root{
+  --bg:#f6f8fb; --card:#fff; --accent:#2563eb; --danger:#ef4444; --muted:#6b7280; --glass: rgba(2,6,23,0.06);
+  --success:#10b981;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; margin:0; background:var(--bg); color:#0f172a; padding:14px}
+.container{max-width:980px;margin:0 auto}
+header{text-align:center;margin-bottom:12px}
+h1{margin:6px 0}
+.small{color:var(--muted); font-size:13px}
+.card{background:var(--card); border-radius:10px; padding:12px; margin-bottom:12px; box-shadow:0 6px 18px var(--glass)}
+.row{display:flex; gap:8px; flex-wrap:wrap}
+button{background:var(--accent); color:#fff; border:0; padding:8px 10px; border-radius:8px; cursor:pointer; font-weight:600}
+button.secondary{background:#eef2ff; color:#0f172a; border:1px solid rgba(37,99,235,0.08)}
+button.danger{background:var(--danger)}
+input,select,textarea{padding:8px;border:1px solid #e6e9ef;border-radius:8px; font-size:14px}
+label{font-size:14px}
+.note{font-size:13px;color:var(--muted)}
+.small-input{width:150px}
+
+/* Tabs */
+#tabs{align-items:center}
+.tab-btn{background:transparent; color:var(--muted); border:1px solid transparent; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer}
+.tab-btn.active{background:#e7f0ff; color:var(--accent); border-color:rgba(37,99,235,0.12)}
+
+/* Day classes list */
+.day-card{display:flex; flex-direction:column; gap:8px}
+.class-row{display:flex; justify-content:space-between; align-items:center; padding:10px; border-radius:8px; background:#fff; border:1px solid #e6eefb}
+.class-info{display:flex; flex-direction:column}
+.class-actions{display:flex; gap:8px; align-items:center}
+
+/* Overview / subject cards */
+.overview-grid{display:grid; gap:10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))}
+.sub-card{background:#fff; border:1px solid #e8eefb; border-radius:8px; padding:10px}
+.sub-card .title{font-weight:700}
+.sub-row{display:flex; justify-content:space-between; align-items:center; margin-top:6px}
+
+/* Timetable modal / grid */
+.modal{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.45); z-index:30}
+.modal-card{width:100%; max-width:1000px; max-height:90vh; overflow:auto; padding:14px; border-radius:10px; background:var(--card)}
+.tt-grid{display:grid; gap:6px; grid-template-columns: 1fr repeat(5, 1fr); align-items:start}
+.tt-header{background:#f3f4f6;padding:8px;text-align:center;border-radius:6px;font-weight:700}
+.tt-cell{border:1px dashed #e6e9ef;padding:6px;border-radius:6px;min-height:44px; display:flex; flex-direction:column; gap:6px}
+.tt-input{width:100%; border:0; outline:0; font-size:14px; padding:6px; border-radius:6px; background:transparent}
+
+/* Calendar month grid */
+.month-grid{display:grid; gap:6px; grid-template-columns: repeat(7, 1fr); align-items:start}
+.calendar-day{border-radius:8px; padding:8px; min-height:80px; background:#fff; border:1px solid #e8eefb; display:flex; flex-direction:column; justify-content:space-between}
+.calendar-day.outside{background:#fbfdff; color:#9aa6c4}
+.calendar-day .date-num{font-weight:700}
+.calendar-day .marks{margin-top:6px; display:flex; flex-direction:column; gap:4px; font-size:13px}
+.calendar-day .no-classes{color:var(--muted); font-size:13px}
+.calendar-day button{font-size:13px; padding:6px; border-radius:6px}
+
+/* weekday headers */
+.weekday-header{background:#f3f4f6; padding:6px; text-align:center; font-weight:700; border-radius:6px}
+
+@media(max-width:760px){ .tt-grid{grid-template-columns: 1fr repeat(5, 1fr)} .small-input{width:120px} }

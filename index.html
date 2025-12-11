@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Attendance Tracker — Day · Calendar · Overview</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Attendance Tracker</h1>
+      <div class="small">Pick a date (Dec 2025 — Apr 2026). Home shows classes for that day. Use Overview to plan for 70%.</div>
+    </header>
+
+    <!-- top controls + tabs -->
+    <section class="card">
+      <div class="row" style="align-items:center; width:100%">
+        <div id="tabs" style="display:flex; gap:8px;">
+          <button class="tab-btn active" data-tab="day">Day View</button>
+          <button class="tab-btn" data-tab="calendar">Calendar</button>
+          <button class="tab-btn" data-tab="overview">Overview</button>
+        </div>
+
+        <button id="editTimetableBtn" style="margin-left:12px">Edit Timetable</button>
+
+        <label style="margin-left:10px">
+          Select date:
+          <input id="selectedDate" type="date" class="small-input" />
+        </label>
+
+        <label style="margin-left:auto">Target %
+          <input id="targetPercent" type="number" class="small-input" value="70" min="1" max="100" />
+        </label>
+      </div>
+
+      <div class="row" style="margin-top:8px; gap:8px; align-items:center">
+        <button id="todayBtn" class="secondary">Today (if in range)</button>
+        <button id="calendarBtn" class="secondary">Open Calendar</button>
+        <label style="margin-left:auto">
+          <input id="showAllSubjects" type="checkbox" /> Show full subject summary
+        </label>
+      </div>
+
+      <div class="note" style="margin-top:8px">Pick a date to see scheduled classes. Mark attendance inline. Cancelled classes are excluded from totals.</div>
+    </section>
+
+    <!-- content areas (only one visible at a time) -->
+    <main id="mainArea">
+      <section id="dayPanel"></section>
+      <section id="calendarPanel" style="display:none"></section>
+      <section id="overviewPanel" style="display:none"></section>
+    </main>
+
+    <!-- Subjects summary (toggle) -->
+    <section id="subjectsContainer" style="display:none"></section>
+
+    <!-- export / reset -->
+    <section class="card">
+      <div class="row">
+        <button id="exportCsv">Export CSV</button>
+        <button id="clearAll" class="danger">Clear All Data + Timetable</button>
+      </div>
+    </section>
+
+    <footer style="text-align:center;margin-top:8px">
+      <div class="small">Data saved locally • Labs supported</div>
+    </footer>
+  </div>
+
+  <!-- Timetable Modal -->
+  <div id="ttModal" class="modal" style="display:none">
+    <div class="modal-card">
+      <h2>Enter weekly timetable (Mon → Fri)</h2>
+      <div class="note">Type subject in each slot; append <code>|lab</code> to mark labs (e.g., <code>Physics|lab</code>).</div>
+      <div style="margin-top:10px">
+        <label>Slots per day:
+          <input id="slotsCount" type="number" min="1" max="12" value="6" class="small-input" />
+        </label>
+        <button id="rebuildGrid" class="secondary">Rebuild grid</button>
+      </div>
+
+      <div id="ttGrid" class="tt-grid" style="margin-top:10px"></div>
+
+      <div class="row" style="margin-top:10px">
+        <button id="saveTimetable">Save Timetable</button>
+        <button id="cancelTimetable" class="secondary">Cancel</button>
+        <button id="fillSample" class="secondary">Fill sample</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- reuse todayModal for logs -->
+  <div id="todayModal" class="modal" style="display:none">
+    <div class="modal-card" style="max-width:720px">
+      <h2 id="todayModalTitle">Mark attendance / Logs</h2>
+      <div id="todayList"></div>
+      <div style="margin-top:10px" class="row">
+        <button id="closeToday" class="secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar modal (Dec 2025 → Apr 2026) -->
+  <div id="calendarModal" class="modal" style="display:none">
+    <div class="modal-card" style="max-width:920px">
+      <h2>Calendar (Dec 2025 — Apr 2026)</h2>
+      <div class="row" style="align-items:center; margin-bottom:8px">
+        <label>Pick month:
+          <select id="monthSelect" class="small-input"></select>
+        </label>
+        <div style="margin-left:auto" class="note">Click a date to make it the selected day on the home page.</div>
+      </div>
+      <div id="monthGrid" class="month-grid"></div>
+      <div style="margin-top:10px" class="row">
+        <button id="closeCalendar" class="secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
